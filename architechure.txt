@@ -1,0 +1,88 @@
+# Image + Text Compliance Check Architecture 
+
+## Inputs
+    Image =img
+    Post Text = Ptxt
+    Social boolean
+
+Constants 
+    Company Name = Berkshire Hathaway HomeServices Beazley, REALTORS
+    Company Phone = 7068631775 or 8032337111
+    disclaimer = ©2025 BHH Affiliates, LLC. An independently owned and operated franchisee of BHH Affiliates, LLC. Berkshire Hathaway HomeServices and the Berkshire Hathaway HomeServices symbol are registered service marks of Columbia Insurance Company, a Berkshire Hathaway affiliate. Equal Housing Opportunity.
+
+Compliance Rules
+    If Social = False
+        Must meet fair housing guidlines
+        Company name and Agent Name must be displayed equally
+        Office phone number and Agent Phone Number must displayed equally
+        disclaimer must be present
+    If Social = True
+        Must meet fair housing guidlines
+        Company name and Agent Name must be displayed equally
+        Office phone number and Agent Phone Number must displayed equally
+
+run img through OCR output = Itxt
+
+Itxt + Ptext + Social = *content*
+
+run *content* through fair housing classifier
+    If Flags
+        append Flags
+        move to next step
+    Else
+        move to next step
+
+Identify *content* Components
+    Company Name
+    Company Phone
+    disclaimer
+    Agent Name
+    Agent Phone
+
+For Itxt
+    If number of instances of Company Name = number of instances of Agent Name
+        Set PASS
+    Else 
+        Set Fail
+    If number of instances of Company Phone = number of instances of Agent Phone
+        Set PASS
+    Else 
+        Set Fail
+    If Social = True
+        If Disclaimer is present
+            Set PASS
+        Else 
+            Set Fail
+
+For Ptxt
+    If number of instances of Company Name = number of instances of Agent Name
+        Set PASS
+    Else 
+        Set Fail
+    If number of instances of Company Phone = number of instances of Agent Phone
+        Set PASS
+    Else 
+        Set Fail
+    If Social = True
+        If Disclaimer is present
+            Set PASS
+        Else 
+            Set Fail
+
+## output
+
+img {
+    compliant: yes/no
+    {
+        Flags: 
+            list
+    }
+}
+
+Ptxt {
+    compliant: yes/no
+    {
+        Flags: 
+            list
+    }
+}
