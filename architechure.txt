@@ -1,5 +1,15 @@
 # Image + Text Compliance Check Architecture 
 
+/ (repo root)
+├─ app.py                 # Gradio UI that calls your checks
+├─ checker.py             # your FastAPI logic refactored into pure functions
+├─ phrases.yaml           # your regex list
+├─ requirements.txt       # already in your canvas
+├─ packages.txt           # system packages (tesseract-ocr)
+├─ README.md
+
+
+
 ## Inputs
     Image =img
     Post Text = Ptxt
@@ -70,6 +80,14 @@ For Ptxt
             Set Fail
 
 ## output
+
+Fair Housing {
+    compliant: yes/no
+    {
+        Flags: 
+            list
+    }
+}
 
 img {
     compliant: yes/no
